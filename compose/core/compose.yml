@@ -1,0 +1,11 @@
+name: labo-core
+
+services:
+  caddy:
+    image: labo-core-caddy:latest
+    build: 
+      context: ./caddy
+      dockerfile: Dockerfile
+    ports:
+      - "127.0.0.1:80:80"
+    restart: unless-stopped

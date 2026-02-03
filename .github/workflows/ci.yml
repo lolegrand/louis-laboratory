@@ -1,0 +1,26 @@
+name: labo-ci
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  compose-validate-and-boot:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Validate compose files
+        run: |
+          docker compose -f compose/core/compose.yml config
+          docker compose -f compose/apps/compose.yml config
+
+      - name: Boot core stack
+        run: |
+          docker compose -f compose/core/compose.yml up -d
+          sleep 10
+          docker ps
+
+      - name: Tear down
+        if: always()
+        run: docker compose -f compose/core/compose.yml down -v

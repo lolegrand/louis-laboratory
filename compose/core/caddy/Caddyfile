@@ -1,0 +1,7 @@
+http://localhost {
+	respond "Hello World !"
+}
+
+http://pad.localhost {
+	respond "Hello World Pad !"
+}
